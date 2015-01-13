@@ -1,16 +1,35 @@
-### Quick start example
+# umi: Preprocessing tools for unique molecular index (UMI) sequencing reads
 
-1. Demultiplex R1 and R2 FASTQs based on sample index contained in I1, I2:
+This package provides preprocessing tools for Illumina sequencing reads that are barcoded with sample-specific and molecule-specific (UMI) barcodes. Sample and molecular barcodes are extracted from the index (I1, I2) reads.
 
-        python demultiplex.py --read1 Undetermined_S0_L001_R1_001.fastq.gz --read2 Undetermined_S0_L001_R2_001.fastq.gz --index1 Undetermined_S0_L001_I1_001.fastq.gz --index2 Undetermined_S0_L001_I2_001.fastq.gz
+![barcode](https://github.com/aryeelab/umi/blob/master/docs/barcode.png)
 
-2. Add molecular index to R1 and R2 read headers:
+Features:
 
-        SAMPLEID="TAGGCATGTGGATTAT"
-        python umitag.py --read1_in $SAMPLEID.R1.fastq --read2_in $SAMPLEID.R2.fastq --read1_out $SAMPLEID.umi.R1.fastq --read2_out $SAMPLEID.umi.R2.fastq --index1 $SAMPLEID.I1.fastq --index2 $SAMPLEID.I2.fastq
+- Demultiplex reads based on sample barcodes
+- Consolidate reads with the same molecular index (representing the same template molecule) into a single consensus read.
 
-3. Consolidate reads with the same molecular index:
+## Depedencies
 
-        python consolidate.py $SAMPLEID.umi.R1.fastq $SAMPLEID.consolidated.R1.fastq 15 0.9
-        python consolidate.py $SAMPLEID.umi.R2.fastq $SAMPLEID.consolidated.R2.fastq 15 0.9
+ - argparse
+ - HTSeq
 
+## Example
+The example directory contains undemultipexed data from a subset of an Illumina MiSeq run.
+
+#### Demultiplex reads based on the sample index contained in the I1 and I2 reads
+    cd example
+    python ../demultiplex.py --min_reads 1000 --read1 undemux.r1.fastq.gz --read2 undemux.r2.fastq.gz --index1 undemux.i1.fastq.gz --index2 undemux.i2.fastq.gz --sample_barcodes samplekey.txt
+    
+#### Add a molecular index (UMI) tag to the header of the R1 and R2 reads
+
+The UMI tag is added as the third field of the read name line. It consists of the molecular barcode extracted from the index read concatenated with the first six bases of R1.
+
+    python ../umitag.py --read1_in mysample.r1.fastq --read2_in mysample.r2.fastq --read1_out mysample.r1.umitagged.fastq --read2_out mysample.r2.umitagged.fastq --index1 mysample.i1.fastq --index2 mysample.i2.fastq
+    
+#### Consolidate reads with the same molecular index
+    python ../consolidate.py mysample.r1.umitagged.fastq mysample.r1.consolidated.fastq 15 0.9
+    python ../consolidate.py mysample.r2.umitagged.fastq mysample.r2.consolidated.fastq 15 0.9
+
+
+    
