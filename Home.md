@@ -1,6 +1,6 @@
 # umi: Preprocessing tools for unique molecular index (UMI) sequencing reads
 
-This package provides preprocessing tools for Illumina sequencing reads that are barcoded with sample-specific and molecule-specific (UMI) barcodes. Sample and molecular barcodes are extracted from the index (I1, I2) reads.
+This package provides preprocessing tools for Illumina sequencing reads that are barcoded with sample-specific and molecule-specific (UMI) barcodes. Sample and molecular barcodes are extracted from the index (I1, I2) reads. E.g:
 
 ![barcode](https://github.com/aryeelab/umi/blob/master/docs/barcode.png)
 
