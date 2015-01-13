@@ -6,4 +6,5 @@
 
 2. Add molecular index to R1 and R2 read headers:
 
-        python umitag.py --read1_in TAGGCATGTGGATTAT.R1.fastq --read2_in TAGGCATGTGGATTAT.R2.fastq --read1_out TAGGCATGTGGATTAT.umi.R1.fastq --read2_out TAGGCATGTGGATTAT.umi.R2.fastq --index1 TAGGCATGTGGATTAT.I1.fastq --index2 TAGGCATGTGGATTAT.I2.fastq
+        SAMPLEID="TAGGCATGTGGATTAT"
+        python umitag.py --read1_in $SAMPLEID.R1.fastq --read2_in $SAMPLEID.R2.fastq --read1_out $SAMPLEID.umi.R1.fastq --read2_out $SAMPLEID.umi.R2.fastq --index1 $SAMPLEID.I1.fastq --index2 $SAMPLEID.I2.fastq
