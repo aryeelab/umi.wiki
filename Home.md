@@ -1,21 +1,19 @@
 # umi: Preprocessing tools for unique molecular index (UMI) sequencing reads
 
-This package provides preprocessing tools for Illumina sequencing reads that are barcoded with sample-specific and molecule-specific (UMI) barcodes. For example:
+These tools allow demultiplexing of Illumina sequencing reads that are indexed with both sample-specific and molecule-specific (UMI) barcodes. Reads corresponding to the same original (pre-PCR) template molecule are consolidated into a single representative read.
+
+![flowchart](https://github.com/aryeelab/umi/blob/master/docs/flowchart.png)
+
+It is currently implemented for dual-index paired-end data and requires four input FASTQ files: forward and reverse reads (R1, R2) and index reads (I1, I2). Sample and molecular barcodes are extracted from the index reads. E.g:
 
 ![barcode](https://github.com/aryeelab/umi/blob/master/docs/barcode.png)
 
-It is currently implemented for dual-index paired-end data and requires four input FASTQ files: forward and reverse reads (R1, R2) and index reads (I1, I2). Sample and molecular barcodes are extracted from the index reads.
-The example image above shows a dual sample indexing scheme where the 16-base sample barcode consists of two parts - 8 bases from index read1 and 8 bases from index read 2. Index read 2 also contains an 8-base molecular barcode. We create a 'molecular index' by concatenating the molecular barcode with the first few (typically 6) bases of read 1. All read pairs with the same molecular index are presumed to represent PCR products of the same original template molecule and should be consolidated to a single representative read.
+This example shows a dual sample indexing scheme where the 16-base sample barcode consists of two parts - 8 bases from index read1 and 8 bases from index read 2. Index read 2 also contains an 8-base molecular barcode. We create a 'molecular index' by concatenating the molecular barcode with the first few (typically 6) bases of read 1. All read pairs with the same molecular index are presumed to represent PCR products of the same original template molecule and should be consolidated to a single representative read.
 
 Features:
 
 - Demultiplex reads based on sample barcodes
 - Consolidate reads with the same molecular index (representing the same template molecule) into a single consensus read.
-
-## Overview
-
-![flowchart](https://github.com/aryeelab/umi/blob/master/docs/flowchart.png)
-
 
 ## Depedencies
 
