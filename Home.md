@@ -1,6 +1,4 @@
-# umi: Preprocessing tools for unique molecular index (UMI) sequencing reads
-
-These tools allow demultiplexing of Illumina sequencing reads that are indexed with both sample-specific and molecule-specific (UMI) barcodes. Reads corresponding to the same original (pre-PCR) template molecule are consolidated into a single representative read.
+These tools allow 1) demultiplexing of Illumina sequencing reads that are indexed with both sample-specific and molecule-specific (UMI) barcodes, and 2) consolidation of reads corresponding to the same original (pre-PCR) template molecule into a single representative read.
 
 ![flowchart](https://github.com/aryeelab/umi/blob/master/docs/flowchart.png)
 
