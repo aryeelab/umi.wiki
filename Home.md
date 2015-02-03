@@ -20,7 +20,7 @@ Features:
 
 ## Input data
 
-Four FASTQ files corresponding to forward and reverse reads (R1, R2) and index reads (I1, I2). The default MiSeq settings do not generate index reads. See page 29 of the Miseq Reporter User Guide for instructions on enabling this feature. In summary, you need to add a the line `<add key="CreateFastqForIndexReads" value="1">` to the `Miseq Reporter.exe.config` file located in the Miseq Reporter installation folder, `C:\Illumina\MiSeqReporter` by default. 
+Four FASTQ files corresponding to forward and reverse reads (R1, R2) and index reads (I1, I2). The default MiSeq settings do not generate index reads. See [[Configuring a MiSeq to output index reads]].
 
 ## Example
 The example directory contains undemultipexed data from an Illumina MiSeq run:
