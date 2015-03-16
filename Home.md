@@ -22,7 +22,7 @@ Features:
 
 Four FASTQ files corresponding to forward and reverse reads (R1, R2) and index reads (I1, I2). The default MiSeq settings do not generate index reads. See [[Configuring a MiSeq to output index reads]].
 
-## Example
+## Usage example
 The example directory contains undemultipexed data from an Illumina MiSeq run:
 
  - `example/undemux.r1.fastq.gz` - Forward read
